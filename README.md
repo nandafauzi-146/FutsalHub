@@ -1,69 +1,287 @@
-# CodeIgniter 4 Application Starter
+# FutsalHub
 
-## What is CodeIgniter?
+FutsalHub adalah aplikasi booking lapangan futsal berbasis **CodeIgniter 4**. Aplikasi mendukung login dan registrasi, katalog lapangan, pemesanan slot, riwayat booking, pembatalan, pengelolaan lapangan dan jenis permukaan oleh admin, jadwal, notifikasi booking baru, serta pembatalan pending kedaluwarsa melalui CLI.
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+## Teknologi
 
-This repository holds a composer-installable app starter.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+- PHP 8.2+
+- CodeIgniter 4.7
+- MySQL/MariaDB
+- HTML, CSS, dan JavaScript
+- PHPUnit
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+## Persyaratan
 
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
+- PHP 8.2 atau lebih baru
+- Ekstensi `intl`, `mbstring`, `mysqli`, `json`, dan `mysqlnd`
+- Composer
+- MySQL/MariaDB, misalnya melalui XAMPP
+- Browser modern
 
-## Installation & updates
+## Instalasi
 
-`composer create-project codeigniter4/appstarter` then `composer update` whenever
-there is a new release of the framework.
+Masuk ke folder proyek:
 
-When updating, check the release notes to see if there are any changes you might need to apply
-to your `app` folder. The affected files can be copied or merged from
-`vendor/codeigniter4/framework/app`.
+```bash
+cd /Users/mac/Desktop/futsal
+```
 
-## Setup
+Instal dependency PHP:
 
-Copy `env` to `.env` and tailor for your app, specifically the baseURL
-and any database settings.
+```bash
+composer install
+```
 
-## Important Change with index.php
+Buat database MySQL bernama `futsal_booking` dengan collation `utf8mb4_unicode_ci`.
 
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
+Jika belum memiliki `.env`, salin file contoh:
 
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
+```bash
+cp env .env
+php spark key:generate
+```
 
-**Please** read the user guide for a better explanation of how CI4 works!
+Konfigurasi database pada `.env`:
 
-## Repository Management
+```env
+CI_ENVIRONMENT = development
+app.baseURL = 'http://localhost:8080/'
 
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
+database.default.hostname = 127.0.0.1
+database.default.database = futsal_booking
+database.default.username = root
+database.default.password =
+database.default.DBDriver = MySQLi
+database.default.port = 3306
+```
 
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
+Pastikan service MySQL berjalan, lalu jalankan migrasi tambahan:
 
-## Server Requirements
+```bash
+php spark migrate
+php spark migrate:status
+```
 
-PHP version 8.2 or higher is required, with the following extensions installed:
+Tabel `field_types` dibuat oleh migrasi dan berisi jenis permukaan yang sudah dipakai lapangan beserta jenis yang ditambahkan admin. Tracking migrasi CI4 memakai tabel terpisah `ci4_migrations` agar tidak bertabrakan dengan tabel `migrations` lama.
 
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
+## Menjalankan Server
 
-> [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - The end of life date for PHP 8.1 was December 31, 2025.
-> - If you are still using below PHP 8.2, you should upgrade immediately.
-> - The end of life date for PHP 8.2 will be December 31, 2026.
+```bash
+php spark serve --host 127.0.0.1 --port 8080
+```
 
-Additionally, make sure that the following extensions are enabled in your PHP:
+Buka:
 
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+```text
+http://127.0.0.1:8080
+```
+
+Untuk port lain:
+
+```bash
+php spark serve --host 127.0.0.1 --port 8081
+```
+
+## Akun Demo
+
+| Peran | Email | Password |
+| --- | --- | --- |
+| Admin | `admin@futsal.test` | `admin123` |
+| User | `budi@mail.com` | `budi123` |
+
+Akun registrasi baru otomatis memiliki peran `user`. Password disimpan sebagai hash bcrypt.
+
+## Fitur Pengguna
+
+- Registrasi akun dan validasi data.
+- Login, logout, dan pembatasan halaman berdasarkan session serta peran.
+- Melihat lapangan aktif.
+- Mencari lapangan berdasarkan nama atau deskripsi.
+- Memfilter lapangan berdasarkan jenis permukaan.
+- Memilih tanggal dan rentang jam.
+- Melihat slot yang sudah terisi.
+- Membuat booking berstatus `pending`.
+- Menghitung total harga dari durasi dan harga lapangan di server.
+- Melihat riwayat booking milik akun sendiri.
+- Membatalkan booking milik sendiri yang masih berstatus `pending`.
+- Mencegah bentrok jadwal pada lapangan dan tanggal yang sama.
+
+## Fitur Admin
+
+- Dashboard berisi total lapangan, jumlah pengguna, booking pending, pendapatan terkonfirmasi, dan booking terbaru.
+- CRUD lapangan: tambah, lihat daftar, edit, dan hapus.
+- Mengubah nama, jenis permukaan, harga per jam, deskripsi, dan status aktif lapangan.
+- Mengelola jenis permukaan dari tombol **Kelola jenis permukaan** pada halaman Data Lapangan.
+- Jenis permukaan dapat ditambah, diedit, dan dihapus melalui popup.
+- Jenis yang masih dipakai lapangan tidak dapat dihapus.
+- Mengubah nama jenis memperbarui lapangan yang memakai jenis tersebut.
+- Melihat jadwal bulanan dan slot harian per lapangan.
+- Melihat daftar booking, filter status/tanggal/pencarian, detail, edit jadwal, ubah status, dan hapus booking.
+- Mengonfirmasi atau membatalkan booking.
+- Mencegah jadwal bertabrakan saat mengaktifkan atau memindahkan booking.
+- Menerima badge jumlah booking pending dan notifikasi in-app. Pemeriksaan dilakukan setiap 12 detik.
+
+## Halaman Utama
+
+| URL | Peran | Keterangan |
+| --- | --- | --- |
+| `/login` | Tamu | Login |
+| `/register` | Tamu | Registrasi user |
+| `/lapangan` | User | Katalog lapangan |
+| `/booking/{fieldId}/create` | User | Pilih jadwal booking |
+| `/riwayat` | User | Riwayat booking |
+| `/admin` | Admin | Dashboard |
+| `/admin/fields` | Admin | CRUD lapangan dan popup jenis permukaan |
+| `/admin/schedule` | Admin | Kalender jadwal lapangan |
+| `/admin/bookings` | Admin | Pengelolaan booking |
+
+## Alur Booking
+
+1. User login atau registrasi.
+2. User memilih lapangan aktif.
+3. User memilih tanggal dan rentang jam.
+4. Sistem memeriksa jadwal bentrok pada lapangan dan tanggal yang sama.
+5. Booking disimpan sebagai `pending` beserta `total_price`.
+6. Admin menerima notifikasi in-app dan dapat mengubah status.
+7. Booking `confirmed` dihitung sebagai pendapatan dashboard.
+8. Booking `cancelled` tidak lagi menutup slot.
+
+Status yang tersedia:
+
+- `pending`: menunggu konfirmasi admin.
+- `confirmed`: booking sudah dikonfirmasi.
+- `cancelled`: booking dibatalkan dan slot kembali tersedia.
+
+## Harga Lapangan
+
+Harga disimpan sebagai integer rupiah per jam pada kolom `price_per_hour`.
+
+Contoh:
+
+```text
+300000 berarti Rp 300.000 per jam
+```
+
+Input menerima angka integer positif tanpa titik atau koma. Input browser menggunakan `step="1"`, sehingga angka seperti `300000` valid.
+
+## Pembatalan Booking lewat CLI
+
+Batas default adalah 24 jam:
+
+```bash
+php spark booking:cancel-expired
+```
+
+Mengubah batas waktu:
+
+```bash
+php spark booking:cancel-expired --hours=48
+```
+
+Mode dry-run tanpa mengubah data:
+
+```bash
+php spark booking:cancel-expired --hours=24 --dry-run
+```
+
+Perintah hanya membatalkan booking berstatus `pending` yang `created_at`-nya lebih lama dari batas waktu yang ditentukan.
+
+Contoh cron setiap jam:
+
+```cron
+0 * * * * cd /Users/mac/Desktop/futsal && php spark booking:cancel-expired >> writable/logs/booking-cleanup.log 2>&1
+```
+
+## Database
+
+Tabel utama:
+
+- `users`
+- `fields`
+- `field_types`
+- `bookings`
+
+Perintah migrasi:
+
+```bash
+php spark migrate
+php spark migrate:status
+php spark migrate:rollback
+```
+
+Database testing tidak boleh menunjuk ke database aplikasi yang berisi data asli.
+
+## Struktur Proyek
+
+```text
+app/
+├── Commands/          Command CLI
+├── Controllers/       Controller user dan autentikasi
+├── Controllers/Admin/ Controller dashboard dan pengelolaan admin
+├── Models/            Model database
+├── Views/             Template halaman aplikasi
+├── Filters/           Filter autentikasi dan admin
+├── Config/Routes.php  Definisi rute
+Database/Migrations/   Migrasi tambahan
+public/assets/         CSS dan JavaScript
+tests/                 PHPUnit test
+writable/              cache, log, session, dan upload
+```
+
+## Validasi dan Keamanan
+
+- Validasi dijalankan di server menggunakan CodeIgniter Validation.
+- Pesan error ditampilkan pada form dan flash toast.
+- Form POST dilindungi CSRF.
+- Password disimpan dengan `password_hash()` dan diverifikasi dengan `password_verify()`.
+- Filter `auth` dan `guest` membatasi halaman berdasarkan session.
+- Filter `admin` membatasi fitur admin.
+- User hanya dapat membatalkan booking miliknya sendiri.
+- Pengecekan bentrok mempertimbangkan status aktif dan rentang waktu.
+- Perubahan data sensitif dijalankan menggunakan transaksi MySQL bila diperlukan.
+
+## Pengujian
+
+Menjalankan tes unit kesehatan:
+
+```bash
+vendor/bin/phpunit tests/unit/HealthTest.php
+```
+
+Menjalankan seluruh suite:
+
+```bash
+vendor/bin/phpunit
+```
+
+Suite penuh dapat bergantung pada konfigurasi database testing. Jangan arahkan database testing ke database aplikasi yang berisi data asli.
+
+## Troubleshooting
+
+### Port sudah digunakan
+
+```bash
+php spark serve --host 127.0.0.1 --port 8081
+```
+
+### Database tidak tersambung
+
+Periksa:
+
+- Service MySQL/MariaDB aktif.
+- Nama database adalah `futsal_booking`.
+- Username dan password `.env` benar.
+- Port database adalah `3306`.
+
+Setelah mengubah `.env`, jalankan ulang aplikasi.
+
+### Migrasi tidak dikenali
+
+```bash
+php spark migrate:status
+php spark migrate
+```
+
+### Harga lapangan tidak valid
+
+Masukkan nilai integer positif tanpa format titik atau koma, contohnya `300000`.
