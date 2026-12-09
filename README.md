@@ -1,4 +1,4 @@
-<img width="1680" height="1050" alt="Tangkapan Layar 2026-12-09 pukul 12 53 00" src="https://github.com/user-attachments/assets/d779b0f5-c9ec-4eef-9a8d-7259bb32b639" /># FutsalHub
+# FutsalHub
 
 FutsalHub adalah aplikasi booking lapangan futsal berbasis **CodeIgniter 4**. Aplikasi mendukung login dan registrasi, katalog lapangan, pemesanan slot, riwayat booking, pembatalan, pengelolaan lapangan dan jenis permukaan oleh admin, jadwal, notifikasi booking baru, serta pembatalan pending kedaluwarsa melalui CLI.
 
