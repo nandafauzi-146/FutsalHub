@@ -1,4 +1,4 @@
-# FutsalHub
+<img width="1680" height="1050" alt="Tangkapan Layar 2026-12-09 pukul 12 53 00" src="https://github.com/user-attachments/assets/d779b0f5-c9ec-4eef-9a8d-7259bb32b639" /># FutsalHub
 
 FutsalHub adalah aplikasi booking lapangan futsal berbasis **CodeIgniter 4**. Aplikasi mendukung login dan registrasi, katalog lapangan, pemesanan slot, riwayat booking, pembatalan, pengelolaan lapangan dan jenis permukaan oleh admin, jadwal, notifikasi booking baru, serta pembatalan pending kedaluwarsa melalui CLI.
 
@@ -285,3 +285,33 @@ php spark migrate
 ### Harga lapangan tidak valid
 
 Masukkan nilai integer positif tanpa format titik atau koma, contohnya `300000`.
+
+### DOKUMENTASI
+
+### LOGIN & DAFTAR
+
+<img width="1680" height="1050" alt="Tangkapan Layar 2026-12-09 pukul 12 52 12" src="https://github.com/user-attachments/assets/121d5695-f8a5-4279-a83e-317fa774ae5d" />
+
+<img width="1680" height="1050" alt="Tangkapan Layar 2026-12-09 pukul 12 52 26" src="https://github.com/user-attachments/assets/8354e11d-7787-4c65-a438-8aa6f09cc649" />
+
+
+### PELANGGAN
+
+<img width="1680" height="1050" alt="Tangkapan Layar 2026-12-09 pukul 12 53 47" src="https://github.com/user-attachments/assets/9cefaaa0-d22b-4a05-94a1-82e8d639fa19" />
+
+<img width="1680" height="1050" alt="Tangkapan Layar 2026-12-09 pukul 12 54 03" src="https://github.com/user-attachments/assets/a09ca79e-3b39-4494-a390-31c94b156a75" />
+
+
+### ADMIN
+
+<img width="1680" height="1050" alt="Tangkapan Layar 2026-12-09 pukul 12 51 07" src="https://github.com/user-attachments/assets/1f09bd44-5d92-4d42-9f0b-4b0937636bf4" />
+
+<img width="1680" height="1050" alt="Tangkapan Layar 2026-12-09 pukul 12 51 24" src="https://github.com/user-attachments/assets/e96099f7-dcb2-422d-94e6-9ae04f854fb1" />
+
+<img width="1680" height="1050" alt="Tangkapan Layar 2026-12-09 pukul 12 51 37" src="https://github.com/user-attachments/assets/c1e0e193-4ff3-4766-8f99-857356a8adb4" />
+
+<img width="1680" height="1050" alt="Tangkapan Layar 2026-12-09 pukul 12 51 53" src="https://github.com/user-attachments/assets/5963bdbb-a418-4e31-8e5a-4b8f046f745a" />
+
+
+
+
