@@ -1,47 +1,226 @@
+<div align="center">
+
 # FutsalHub
 
-FutsalHub adalah aplikasi booking lapangan futsal berbasis **CodeIgniter 4**. Aplikasi mendukung login dan registrasi, katalog lapangan, pemesanan slot, riwayat booking, pembatalan, pengelolaan lapangan dan jenis permukaan oleh admin, jadwal, notifikasi booking baru, serta pembatalan pending kedaluwarsa melalui CLI.
+### Aplikasi Booking Lapangan Futsal yang Cepat, Rapi, dan Anti Bentrok
+
+Pesan lapangan, kelola jadwal, dan pantau pendapatan dalam satu aplikasi web.
+
+<br>
+
+![PHP](https://img.shields.io/badge/PHP-8.2+-777BB4?style=for-the-badge&logo=php&logoColor=white)
+![CodeIgniter](https://img.shields.io/badge/CodeIgniter-4.7-EF4223?style=for-the-badge&logo=codeigniter&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-MariaDB-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![PHPUnit](https://img.shields.io/badge/PHPUnit-Testing-3C9CD7?style=for-the-badge&logo=php&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-2ea44f?style=for-the-badge)
+
+<br>
+
+[Fitur](#fitur-utama) |
+[Tampilan](#tampilan-aplikasi) |
+[Instalasi](#instalasi) |
+[Alur Booking](#alur-booking) |
+[Database](#database) |
+[Keamanan](#keamanan) |
+[Troubleshooting](#troubleshooting)
+
+</div>
+
+---
+
+## Tentang Proyek
+
+Memesan lapangan futsal lewat chat atau telepon sering menimbulkan **jadwal ganda**, pesanan yang sulit dilacak, dan tidak adanya rekap pendapatan.
+
+**FutsalHub** memindahkan semuanya ke dalam sistem:
+
+| Masalah | Solusi FutsalHub |
+|---|---|
+| Jadwal bentrok | Pengecekan otomatis pada lapangan dan tanggal yang sama |
+| Salah hitung harga | Total harga dihitung di server dari durasi x harga per jam |
+| Pesanan tidak terlacak | Riwayat dan status booking (`pending`, `confirmed`, `cancelled`) |
+| Admin telat tahu pesanan baru | Badge dan notifikasi in-app |
+| Slot tertahan pesanan yang tak dikonfirmasi | Pembatalan otomatis via CLI |
+
+---
+
+## Fitur Utama
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### Pelanggan
+
+- Registrasi dan login dengan validasi
+- Katalog lapangan aktif
+- Cari berdasarkan nama atau deskripsi
+- Filter jenis permukaan
+- Pilih tanggal dan rentang jam
+- Lihat slot yang sudah terisi
+- Buat booking berstatus `pending`
+- Total harga dihitung otomatis di server
+- Riwayat booking pribadi
+- Batalkan booking `pending` milik sendiri
+- Perlindungan dari jadwal bentrok
+
+</td>
+<td width="50%" valign="top">
+
+### Admin
+
+- Dashboard ringkasan bisnis
+- CRUD lapangan (tambah, lihat, edit, hapus)
+- Kelola jenis permukaan lewat popup
+- Kalender bulanan dan slot harian
+- Kelola booking dengan filter status, tanggal, dan pencarian
+- Konfirmasi atau batalkan booking
+- Edit jadwal dan ubah status
+- Badge dan notifikasi booking baru (cek tiap 12 detik)
+- Pembatalan pending kedaluwarsa via CLI
+
+</td>
+</tr>
+</table>
+
+<details>
+<summary><b>Apa saja yang tampil di Dashboard Admin?</b></summary>
+
+<br>
+
+- Total lapangan
+- Jumlah pengguna
+- Booking pending
+- Pendapatan terkonfirmasi
+- Booking terbaru
+
+</details>
+
+<details>
+<summary><b>Bagaimana aturan pengelolaan jenis permukaan?</b></summary>
+
+<br>
+
+Dibuka lewat tombol **Kelola jenis permukaan** di halaman Data Lapangan.
+
+- Jenis dapat **ditambah, diedit, dan dihapus**.
+- Jenis yang **masih dipakai** lapangan tidak dapat dihapus.
+- Mengubah nama jenis akan **otomatis memperbarui** semua lapangan yang memakainya.
+
+</details>
+
+---
+
+## Tampilan Aplikasi
+
+### Login dan Daftar
+
+<table>
+<tr>
+<td align="center" width="50%">
+<img src="https://github.com/user-attachments/assets/121d5695-f8a5-4279-a83e-317fa774ae5d" alt="Halaman Login" />
+<br><sub><b>Halaman Login</b></sub>
+</td>
+<td align="center" width="50%">
+<img src="https://github.com/user-attachments/assets/8354e11d-7787-4c65-a438-8aa6f09cc649" alt="Halaman Registrasi" />
+<br><sub><b>Halaman Registrasi</b></sub>
+</td>
+</tr>
+</table>
+
+### Pelanggan
+
+<table>
+<tr>
+<td align="center" width="50%">
+<img src="https://github.com/user-attachments/assets/9cefaaa0-d22b-4a05-94a1-82e8d639fa19" alt="Tampilan Pelanggan 1" />
+<br><sub><b>Tampilan Pelanggan (1)</b></sub>
+</td>
+<td align="center" width="50%">
+<img src="https://github.com/user-attachments/assets/a09ca79e-3b39-4494-a390-31c94b156a75" alt="Tampilan Pelanggan 2" />
+<br><sub><b>Tampilan Pelanggan (2)</b></sub>
+</td>
+</tr>
+</table>
+
+### Admin
+
+<table>
+<tr>
+<td align="center" width="50%">
+<img src="https://github.com/user-attachments/assets/1f09bd44-5d92-4d42-9f0b-4b0937636bf4" alt="Tampilan Admin 1" />
+<br><sub><b>Tampilan Admin (1)</b></sub>
+</td>
+<td align="center" width="50%">
+<img src="https://github.com/user-attachments/assets/e96099f7-dcb2-422d-94e6-9ae04f854fb1" alt="Tampilan Admin 2" />
+<br><sub><b>Tampilan Admin (2)</b></sub>
+</td>
+</tr>
+<tr>
+<td align="center" width="50%">
+<img src="https://github.com/user-attachments/assets/c1e0e193-4ff3-4766-8f99-857356a8adb4" alt="Tampilan Admin 3" />
+<br><sub><b>Tampilan Admin (3)</b></sub>
+</td>
+<td align="center" width="50%">
+<img src="https://github.com/user-attachments/assets/5963bdbb-a418-4e31-8e5a-4b8f046f745a" alt="Tampilan Admin 4" />
+<br><sub><b>Tampilan Admin (4)</b></sub>
+</td>
+</tr>
+</table>
+
+---
 
 ## Teknologi
 
-- PHP 8.2+
-- CodeIgniter 4.7
-- MySQL/MariaDB
-- HTML, CSS, dan JavaScript
-- PHPUnit
+| Komponen | Teknologi |
+|---|---|
+| Backend | PHP 8.2+ |
+| Framework | CodeIgniter 4.7 (MVC) |
+| Database | MySQL / MariaDB |
+| Frontend | HTML, CSS, JavaScript |
+| Dependency | Composer |
+| Testing | PHPUnit |
+| CLI | `php spark` |
 
-## Persyaratan
+### Persyaratan
 
-- PHP 8.2 atau lebih baru
-- Ekstensi `intl`, `mbstring`, `mysqli`, `json`, dan `mysqlnd`
+- PHP **8.2** atau lebih baru
+- Ekstensi PHP: `intl`, `mbstring`, `mysqli`, `json`, `mysqlnd`
 - Composer
-- MySQL/MariaDB, misalnya melalui XAMPP
+- MySQL/MariaDB (misalnya lewat XAMPP)
 - Browser modern
+
+---
 
 ## Instalasi
 
-Masuk ke folder proyek:
+### 1. Masuk ke folder proyek
 
 ```bash
-cd /Users/mac/Desktop/futsal
+cd path/ke/FutsalHub
 ```
 
-Instal dependency PHP:
+### 2. Instal dependency
 
 ```bash
 composer install
 ```
 
-Buat database MySQL bernama `futsal_booking` dengan collation `utf8mb4_unicode_ci`.
+### 3. Buat database
 
-Jika belum memiliki `.env`, salin file contoh:
+Buat database MySQL bernama **`futsal_booking`** dengan collation **`utf8mb4_unicode_ci`**.
+
+### 4. Siapkan `.env`
 
 ```bash
 cp env .env
 php spark key:generate
 ```
 
-Konfigurasi database pada `.env`:
+### 5. Konfigurasi database
+
+Edit file `.env`:
 
 ```env
 CI_ENVIRONMENT = development
@@ -55,76 +234,60 @@ database.default.DBDriver = MySQLi
 database.default.port = 3306
 ```
 
-Pastikan service MySQL berjalan, lalu jalankan migrasi tambahan:
+### 6. Jalankan migrasi
+
+Pastikan service MySQL berjalan, lalu:
 
 ```bash
 php spark migrate
 php spark migrate:status
 ```
 
-Tabel `field_types` dibuat oleh migrasi dan berisi jenis permukaan yang sudah dipakai lapangan beserta jenis yang ditambahkan admin. Tracking migrasi CI4 memakai tabel terpisah `ci4_migrations` agar tidak bertabrakan dengan tabel `migrations` lama.
+> [!NOTE]
+> Tabel `field_types` dibuat oleh migrasi dan berisi jenis permukaan yang sudah dipakai lapangan beserta jenis tambahan dari admin. Tracking migrasi CI4 memakai tabel terpisah `ci4_migrations` agar tidak bertabrakan dengan tabel `migrations` lama.
 
-## Menjalankan Server
+### 7. Jalankan server
 
 ```bash
 php spark serve --host 127.0.0.1 --port 8080
 ```
 
-Buka:
+Buka **http://127.0.0.1:8080**
 
-```text
-http://127.0.0.1:8080
-```
+> [!TIP]
+> Port 8080 terpakai? Gunakan port lain:
+> ```bash
+> php spark serve --host 127.0.0.1 --port 8081
+> ```
 
-Untuk port lain:
-
-```bash
-php spark serve --host 127.0.0.1 --port 8081
-```
+---
 
 ## Akun Demo
 
 | Peran | Email | Password |
-| --- | --- | --- |
-| Admin | `admin@futsal.test` | `admin123` |
-| User | `budi@mail.com` | `budi123` |
+|:-:|---|---|
+| **Admin** | `admin@futsal.test` | `admin123` |
+| **User** | `budi@mail.com` | `budi123` |
 
-Akun registrasi baru otomatis memiliki peran `user`. Password disimpan sebagai hash bcrypt.
+Akun registrasi baru otomatis berperan `user`. Password disimpan sebagai hash **bcrypt**.
 
-## Fitur Pengguna
+> [!WARNING]
+> Akun demo hanya untuk pengembangan lokal. Hapus atau ganti passwordnya sebelum aplikasi dipublikasikan ke server.
 
-- Registrasi akun dan validasi data.
-- Login, logout, dan pembatasan halaman berdasarkan session serta peran.
-- Melihat lapangan aktif.
-- Mencari lapangan berdasarkan nama atau deskripsi.
-- Memfilter lapangan berdasarkan jenis permukaan.
-- Memilih tanggal dan rentang jam.
-- Melihat slot yang sudah terisi.
-- Membuat booking berstatus `pending`.
-- Menghitung total harga dari durasi dan harga lapangan di server.
-- Melihat riwayat booking milik akun sendiri.
-- Membatalkan booking milik sendiri yang masih berstatus `pending`.
-- Mencegah bentrok jadwal pada lapangan dan tanggal yang sama.
+---
 
-## Fitur Admin
+## Peran dan Hak Akses
 
-- Dashboard berisi total lapangan, jumlah pengguna, booking pending, pendapatan terkonfirmasi, dan booking terbaru.
-- CRUD lapangan: tambah, lihat daftar, edit, dan hapus.
-- Mengubah nama, jenis permukaan, harga per jam, deskripsi, dan status aktif lapangan.
-- Mengelola jenis permukaan dari tombol **Kelola jenis permukaan** pada halaman Data Lapangan.
-- Jenis permukaan dapat ditambah, diedit, dan dihapus melalui popup.
-- Jenis yang masih dipakai lapangan tidak dapat dihapus.
-- Mengubah nama jenis memperbarui lapangan yang memakai jenis tersebut.
-- Melihat jadwal bulanan dan slot harian per lapangan.
-- Melihat daftar booking, filter status/tanggal/pencarian, detail, edit jadwal, ubah status, dan hapus booking.
-- Mengonfirmasi atau membatalkan booking.
-- Mencegah jadwal bertabrakan saat mengaktifkan atau memindahkan booking.
-- Menerima badge jumlah booking pending dan notifikasi in-app. Pemeriksaan dilakukan setiap 12 detik.
+| Peran | Hak Akses |
+|:-:|---|
+| **Tamu** | Hanya `/login` dan `/register` |
+| **User** | Katalog lapangan, booking, riwayat, dan pembatalan booking sendiri |
+| **Admin** | Seluruh panel pengelolaan di `/admin/*` |
 
-## Halaman Utama
+### Peta Halaman
 
-| URL | Peran | Keterangan |
-| --- | --- | --- |
+| URL | Peran | Fungsi |
+|---|:-:|---|
 | `/login` | Tamu | Login |
 | `/register` | Tamu | Registrasi user |
 | `/lapangan` | User | Katalog lapangan |
@@ -135,73 +298,133 @@ Akun registrasi baru otomatis memiliki peran `user`. Password disimpan sebagai h
 | `/admin/schedule` | Admin | Kalender jadwal lapangan |
 | `/admin/bookings` | Admin | Pengelolaan booking |
 
+---
+
 ## Alur Booking
 
-1. User login atau registrasi.
-2. User memilih lapangan aktif.
-3. User memilih tanggal dan rentang jam.
-4. Sistem memeriksa jadwal bentrok pada lapangan dan tanggal yang sama.
-5. Booking disimpan sebagai `pending` beserta `total_price`.
-6. Admin menerima notifikasi in-app dan dapat mengubah status.
-7. Booking `confirmed` dihitung sebagai pendapatan dashboard.
-8. Booking `cancelled` tidak lagi menutup slot.
+```mermaid
+flowchart LR
+    A([User login]) --> B[Pilih lapangan aktif]
+    B --> C[Pilih tanggal dan jam]
+    C --> D{Jadwal bentrok?}
+    D -- Ya --> C
+    D -- Tidak --> E[Booking tersimpan<br/>status: pending]
+    E --> F[Admin menerima notifikasi]
+    F --> G{Keputusan admin}
+    G -- Konfirmasi --> H([confirmed])
+    G -- Batalkan --> I([cancelled])
+```
 
-Status yang tersedia:
+### Status Booking
 
-- `pending`: menunggu konfirmasi admin.
-- `confirmed`: booking sudah dikonfirmasi.
-- `cancelled`: booking dibatalkan dan slot kembali tersedia.
+| Status | Arti | Menutup Slot | Masuk Pendapatan |
+|:-:|---|:-:|:-:|
+| `pending` | Menunggu konfirmasi admin | Ya | Tidak |
+| `confirmed` | Sudah dikonfirmasi | Ya | Ya |
+| `cancelled` | Dibatalkan, slot kembali tersedia | Tidak | Tidak |
+
+```mermaid
+stateDiagram-v2
+    [*] --> pending: Booking dibuat
+    pending --> confirmed: Admin konfirmasi
+    pending --> cancelled: User/Admin batalkan<br/>atau kedaluwarsa (CLI)
+    confirmed --> [*]
+    cancelled --> [*]
+```
+
+<details>
+<summary><b>Bagaimana konsep pengecekan bentrok?</b></summary>
+
+<br>
+
+Dua booking dianggap bentrok jika berada pada **lapangan dan tanggal yang sama**, berstatus **aktif** (bukan `cancelled`), dan rentang waktunya saling tumpang tindih:
+
+```text
+mulai_baru < selesai_lama  DAN  selesai_baru > mulai_lama
+```
+
+Contoh: booking **19.00-20.00** dan **20.00-21.00** tidak bentrok, karena yang satu berakhir tepat saat yang lain dimulai.
+
+</details>
+
+---
 
 ## Harga Lapangan
 
-Harga disimpan sebagai integer rupiah per jam pada kolom `price_per_hour`.
+Harga disimpan sebagai **integer rupiah per jam** pada kolom `price_per_hour`.
 
-Contoh:
+| Contoh Input | Arti |
+|---|---|
+| `300000` | Rp 300.000 per jam |
+
+**Contoh perhitungan:** lapangan Rp 300.000/jam dipesan 19.00-21.00 (2 jam)
 
 ```text
-300000 berarti Rp 300.000 per jam
+total_price = 2 jam x Rp 300.000 = Rp 600.000
 ```
 
-Input menerima angka integer positif tanpa titik atau koma. Input browser menggunakan `step="1"`, sehingga angka seperti `300000` valid.
+Input menerima angka integer positif **tanpa titik atau koma**.
 
-## Pembatalan Booking lewat CLI
+---
 
-Batas default adalah 24 jam:
+## Pembatalan Booking Otomatis (CLI)
 
-```bash
-php spark booking:cancel-expired
-```
+Booking `pending` yang lama tidak dikonfirmasi akan menahan slot tanpa guna. Perintah berikut membatalkannya otomatis, dan hanya menyentuh booking `pending` yang `created_at`-nya melewati batas waktu.
 
-Mengubah batas waktu:
+| Kebutuhan | Perintah |
+|---|---|
+| Batas default (24 jam) | `php spark booking:cancel-expired` |
+| Ubah batas waktu | `php spark booking:cancel-expired --hours=48` |
+| Simulasi tanpa mengubah data | `php spark booking:cancel-expired --hours=24 --dry-run` |
 
-```bash
-php spark booking:cancel-expired --hours=48
-```
+> [!TIP]
+> Jalankan `--dry-run` terlebih dahulu setelah mengubah batas waktu untuk melihat dampaknya.
 
-Mode dry-run tanpa mengubah data:
+### Penjadwalan dengan Cron
 
-```bash
-php spark booking:cancel-expired --hours=24 --dry-run
-```
-
-Perintah hanya membatalkan booking berstatus `pending` yang `created_at`-nya lebih lama dari batas waktu yang ditentukan.
-
-Contoh cron setiap jam:
+Menjalankan setiap jam:
 
 ```cron
-0 * * * * cd /Users/mac/Desktop/futsal && php spark booking:cancel-expired >> writable/logs/booking-cleanup.log 2>&1
+0 * * * * cd /path/ke/FutsalHub && php spark booking:cancel-expired >> writable/logs/booking-cleanup.log 2>&1
 ```
+
+<details>
+<summary><b>Penjelasan baris cron</b></summary>
+
+<br>
+
+| Bagian | Arti |
+|---|---|
+| `0 * * * *` | Pada menit ke-0 setiap jam |
+| `cd /path/ke/FutsalHub` | Masuk ke folder proyek |
+| `>> writable/logs/booking-cleanup.log` | Simpan keluaran ke file log |
+| `2>&1` | Sertakan pesan error ke log yang sama |
+
+</details>
+
+---
 
 ## Database
 
-Tabel utama:
+| Tabel | Isi |
+|---|---|
+| `users` | Akun pengguna dan peran |
+| `fields` | Data lapangan, termasuk `price_per_hour` |
+| `field_types` | Daftar jenis permukaan lapangan |
+| `bookings` | Pesanan, termasuk `total_price`, status, dan `created_at` |
 
-- `users`
-- `fields`
-- `field_types`
-- `bookings`
+```mermaid
+erDiagram
+    USERS ||--o{ BOOKINGS : membuat
+    FIELDS ||--o{ BOOKINGS : dipesan
+    FIELD_TYPES ||--o{ FIELDS : mengelompokkan
+```
 
-Perintah migrasi:
+- Satu user dapat memiliki banyak booking.
+- Satu lapangan dapat dipesan berkali-kali.
+- Satu jenis permukaan dapat dipakai banyak lapangan.
+
+### Perintah Migrasi
 
 ```bash
 php spark migrate
@@ -209,109 +432,163 @@ php spark migrate:status
 php spark migrate:rollback
 ```
 
-Database testing tidak boleh menunjuk ke database aplikasi yang berisi data asli.
+> [!CAUTION]
+> Database testing **tidak boleh** menunjuk ke database aplikasi yang berisi data asli.
 
-## Struktur Proyek
+---
 
-```text
-app/
-├── Commands/          Command CLI
-├── Controllers/       Controller user dan autentikasi
-├── Controllers/Admin/ Controller dashboard dan pengelolaan admin
-├── Models/            Model database
-├── Views/             Template halaman aplikasi
-├── Filters/           Filter autentikasi dan admin
-├── Config/Routes.php  Definisi rute
-Database/Migrations/   Migrasi tambahan
-public/assets/         CSS dan JavaScript
-tests/                 PHPUnit test
-writable/              cache, log, session, dan upload
+## Arsitektur dan Struktur Proyek
+
+FutsalHub memakai pola **MVC** bawaan CodeIgniter 4.
+
+```mermaid
+flowchart LR
+    B[Browser] --> R[Routes.php]
+    R --> F{Filter<br/>auth / guest / admin}
+    F --> C[Controller]
+    C --> M[Model] <--> DB[(MySQL)]
+    C --> V[View HTML]
+    C --> VAL[Validation]
 ```
 
-## Validasi dan Keamanan
+| Filter | Tugas |
+|:-:|---|
+| `guest` | Hanya untuk yang belum login (login dan registrasi) |
+| `auth` | Wajib login (katalog, booking, riwayat) |
+| `admin` | Wajib login dan berperan admin (semua `/admin/*`) |
 
-- Validasi dijalankan di server menggunakan CodeIgniter Validation.
-- Pesan error ditampilkan pada form dan flash toast.
-- Form POST dilindungi CSRF.
-- Password disimpan dengan `password_hash()` dan diverifikasi dengan `password_verify()`.
-- Filter `auth` dan `guest` membatasi halaman berdasarkan session.
-- Filter `admin` membatasi fitur admin.
-- User hanya dapat membatalkan booking miliknya sendiri.
-- Pengecekan bentrok mempertimbangkan status aktif dan rentang waktu.
-- Perubahan data sensitif dijalankan menggunakan transaksi MySQL bila diperlukan.
+```text
+FutsalHub/
+├── app/
+│   ├── Commands/            Command CLI (mis. booking:cancel-expired)
+│   ├── Controllers/         Controller user dan autentikasi
+│   │   └── Admin/           Controller dashboard dan pengelolaan admin
+│   ├── Models/              Model database
+│   ├── Views/               Template halaman aplikasi
+│   ├── Filters/             Filter autentikasi (auth, guest, admin)
+│   └── Config/Routes.php    Definisi rute
+├── Database/Migrations/     Migrasi tambahan
+├── public/assets/           CSS dan JavaScript
+├── tests/                   PHPUnit test
+├── writable/                Cache, log, session, dan upload
+├── composer.json            Dependency PHP
+├── phpunit.dist.xml         Konfigurasi PHPUnit
+└── spark                    CLI CodeIgniter
+```
+
+---
+
+## Keamanan
+
+| Aspek | Penerapan |
+|---|---|
+| Validasi input | CodeIgniter Validation di server; error tampil pada form dan flash toast |
+| Anti-CSRF | Semua form POST dilindungi CSRF |
+| Password | `password_hash()` dan `password_verify()` (bcrypt) |
+| Autentikasi | Filter `auth` dan `guest` berbasis session |
+| Otorisasi | Filter `admin` membatasi fitur admin |
+| Kepemilikan data | User hanya dapat membatalkan booking miliknya sendiri |
+| Integritas harga | `total_price` dihitung di server |
+| Konsistensi data | Transaksi MySQL untuk perubahan data sensitif bila diperlukan |
+
+> [!IMPORTANT]
+> **Checklist deployment:**
+> - Pastikan `.env` tidak ikut ter-commit.
+> - Gunakan `CI_ENVIRONMENT = production` agar detail error tidak tampil ke publik.
+> - Hapus atau ganti akun demo.
+
+---
 
 ## Pengujian
 
-Menjalankan tes unit kesehatan:
-
 ```bash
+# Tes unit ringan
 vendor/bin/phpunit tests/unit/HealthTest.php
-```
 
-Menjalankan seluruh suite:
-
-```bash
+# Seluruh suite
 vendor/bin/phpunit
 ```
 
-Suite penuh dapat bergantung pada konfigurasi database testing. Jangan arahkan database testing ke database aplikasi yang berisi data asli.
+> [!WARNING]
+> Suite penuh dapat bergantung pada konfigurasi database testing. Jangan arahkan database testing ke database aplikasi yang berisi data asli.
+
+---
 
 ## Troubleshooting
 
-### Port sudah digunakan
+<details>
+<summary><b>Port sudah digunakan</b></summary>
+
+<br>
 
 ```bash
 php spark serve --host 127.0.0.1 --port 8081
 ```
 
-### Database tidak tersambung
+</details>
 
-Periksa:
+<details>
+<summary><b>Database tidak tersambung</b></summary>
+
+<br>
+
+Periksa hal berikut:
 
 - Service MySQL/MariaDB aktif.
 - Nama database adalah `futsal_booking`.
-- Username dan password `.env` benar.
+- Username dan password di `.env` benar.
 - Port database adalah `3306`.
 
 Setelah mengubah `.env`, jalankan ulang aplikasi.
 
-### Migrasi tidak dikenali
+</details>
+
+<details>
+<summary><b>Migrasi tidak dikenali</b></summary>
+
+<br>
 
 ```bash
 php spark migrate:status
 php spark migrate
 ```
 
-### Harga lapangan tidak valid
+</details>
+
+<details>
+<summary><b>Harga lapangan tidak valid</b></summary>
+
+<br>
 
 Masukkan nilai integer positif tanpa format titik atau koma, contohnya `300000`.
 
-### DOKUMENTASI
+</details>
 
-### LOGIN & DAFTAR
+---
 
-<img width="1680" height="1050" alt="Tangkapan Layar 2026-12-09 pukul 12 52 12" src="https://github.com/user-attachments/assets/121d5695-f8a5-4279-a83e-317fa774ae5d" />
+## Ide Pengembangan
 
-<img width="1680" height="1050" alt="Tangkapan Layar 2026-12-09 pukul 12 52 26" src="https://github.com/user-attachments/assets/8354e11d-7787-4c65-a438-8aa6f09cc649" />
+| Prioritas | Ide |
+|:-:|---|
+| Tinggi | Seeder atau file SQL lengkap agar instalasi dari nol lebih mudah |
+| Tinggi | Integrasi pembayaran online (mis. Midtrans atau Xendit) |
+| Sedang | Notifikasi email atau WhatsApp kepada user |
+| Sedang | Tes otomatis untuk logika bentrok jadwal dan perubahan status |
+| Sedang | Ganti polling 12 detik dengan WebSocket atau Server-Sent Events |
+| Rendah | Foto lapangan, ulasan, harga jam sibuk, ekspor laporan pendapatan |
 
+---
 
-### PELANGGAN
+## Lisensi
 
-<img width="1680" height="1050" alt="Tangkapan Layar 2026-12-09 pukul 12 53 47" src="https://github.com/user-attachments/assets/9cefaaa0-d22b-4a05-94a1-82e8d639fa19" />
+Dirilis di bawah lisensi **MIT**. Lihat berkas [LICENSE](LICENSE) untuk detailnya.
 
-<img width="1680" height="1050" alt="Tangkapan Layar 2026-12-09 pukul 12 54 03" src="https://github.com/user-attachments/assets/a09ca79e-3b39-4494-a390-31c94b156a75" />
+<div align="center">
 
+<br>
 
-### ADMIN
+**Dibuat untuk para pecinta futsal**
 
-<img width="1680" height="1050" alt="Tangkapan Layar 2026-12-09 pukul 12 51 07" src="https://github.com/user-attachments/assets/1f09bd44-5d92-4d42-9f0b-4b0937636bf4" />
+<sub>Jika proyek ini bermanfaat, jangan lupa beri bintang pada repositori ini.</sub>
 
-<img width="1680" height="1050" alt="Tangkapan Layar 2026-12-09 pukul 12 51 24" src="https://github.com/user-attachments/assets/e96099f7-dcb2-422d-94e6-9ae04f854fb1" />
-
-<img width="1680" height="1050" alt="Tangkapan Layar 2026-12-09 pukul 12 51 37" src="https://github.com/user-attachments/assets/c1e0e193-4ff3-4766-8f99-857356a8adb4" />
-
-<img width="1680" height="1050" alt="Tangkapan Layar 2026-12-09 pukul 12 51 53" src="https://github.com/user-attachments/assets/5963bdbb-a418-4e31-8e5a-4b8f046f745a" />
-
-
-
-
+</div>
