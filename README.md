@@ -566,19 +566,6 @@ Masukkan nilai integer positif tanpa format titik atau koma, contohnya `300000`.
 
 ---
 
-## Ide Pengembangan
-
-| Prioritas | Ide |
-|:-:|---|
-| Tinggi | Seeder atau file SQL lengkap agar instalasi dari nol lebih mudah |
-| Tinggi | Integrasi pembayaran online (mis. Midtrans atau Xendit) |
-| Sedang | Notifikasi email atau WhatsApp kepada user |
-| Sedang | Tes otomatis untuk logika bentrok jadwal dan perubahan status |
-| Sedang | Ganti polling 12 detik dengan WebSocket atau Server-Sent Events |
-| Rendah | Foto lapangan, ulasan, harga jam sibuk, ekspor laporan pendapatan |
-
----
-
 ## Lisensi
 
 Dirilis di bawah lisensi **MIT**. Lihat berkas [LICENSE](LICENSE) untuk detailnya.
