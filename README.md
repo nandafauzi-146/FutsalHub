@@ -31,9 +31,9 @@ Pesan lapangan, kelola jadwal, dan pantau pendapatan dalam satu aplikasi web.
 
 ## Tentang Proyek
 
-Memesan lapangan futsal lewat chat atau telepon sering menimbulkan **jadwal ganda**, pesanan yang sulit dilacak, dan tidak adanya rekap pendapatan.
+**FutsalHub** adalah aplikasi booking lapangan futsal berbasis **CodeIgniter 4**. Aplikasi ini mendukung login dan registrasi, katalog lapangan, pemesanan slot, riwayat booking, pembatalan, pengelolaan lapangan dan jenis permukaan oleh admin, jadwal, notifikasi booking baru, serta pembatalan pending kedaluwarsa melalui CLI.
 
-**FutsalHub** memindahkan semuanya ke dalam sistem:
+Memesan lapangan lewat chat atau telepon sering menimbulkan **jadwal ganda**, pesanan yang sulit dilacak, dan tidak adanya rekap pendapatan.
 
 | Masalah | Solusi FutsalHub |
 |---|---|
@@ -41,7 +41,7 @@ Memesan lapangan futsal lewat chat atau telepon sering menimbulkan **jadwal gand
 | Salah hitung harga | Total harga dihitung di server dari durasi x harga per jam |
 | Pesanan tidak terlacak | Riwayat dan status booking (`pending`, `confirmed`, `cancelled`) |
 | Admin telat tahu pesanan baru | Badge dan notifikasi in-app |
-| Slot tertahan pesanan yang tak dikonfirmasi | Pembatalan otomatis via CLI |
+| Slot tertahan pesanan yang tak dikonfirmasi | Pembatalan pesanan kedaluwarsa via CLI |
 
 ---
 
@@ -54,6 +54,7 @@ Memesan lapangan futsal lewat chat atau telepon sering menimbulkan **jadwal gand
 ### Pelanggan
 
 - Registrasi dan login dengan validasi
+- Logout dan pembatasan halaman berdasarkan session serta peran
 - Katalog lapangan aktif
 - Cari berdasarkan nama atau deskripsi
 - Filter jenis permukaan
@@ -72,13 +73,14 @@ Memesan lapangan futsal lewat chat atau telepon sering menimbulkan **jadwal gand
 
 - Dashboard ringkasan bisnis
 - CRUD lapangan (tambah, lihat, edit, hapus)
+- Ubah nama, jenis permukaan, harga, deskripsi, dan status aktif lapangan
 - Kelola jenis permukaan lewat popup
-- Kalender bulanan dan slot harian
-- Kelola booking dengan filter status, tanggal, dan pencarian
+- Kalender bulanan dan slot harian per lapangan
+- Daftar booking dengan filter status, tanggal, dan pencarian
+- Lihat detail, edit jadwal, ubah status, dan hapus booking
 - Konfirmasi atau batalkan booking
-- Edit jadwal dan ubah status
+- Cegah bentrok saat mengaktifkan atau memindahkan booking
 - Badge dan notifikasi booking baru (cek tiap 12 detik)
-- Pembatalan pending kedaluwarsa via CLI
 
 </td>
 </tr>
@@ -213,6 +215,8 @@ Buat database MySQL bernama **`futsal_booking`** dengan collation **`utf8mb4_uni
 
 ### 4. Siapkan `.env`
 
+Jika belum memiliki `.env`, salin file contoh:
+
 ```bash
 cp env .env
 php spark key:generate
@@ -328,8 +332,8 @@ stateDiagram-v2
     [*] --> pending: Booking dibuat
     pending --> confirmed: Admin konfirmasi
     pending --> cancelled: User/Admin batalkan<br/>atau kedaluwarsa (CLI)
-    confirmed --> [*]
-    cancelled --> [*]
+    confirmed --> cancelled: Admin batalkan
+    cancelled --> pending: Admin aktifkan kembali<br/>(jika tidak bentrok)
 ```
 
 <details>
@@ -363,13 +367,13 @@ Harga disimpan sebagai **integer rupiah per jam** pada kolom `price_per_hour`.
 total_price = 2 jam x Rp 300.000 = Rp 600.000
 ```
 
-Input menerima angka integer positif **tanpa titik atau koma**.
+Input menerima angka integer positif **tanpa titik atau koma**. Input browser menggunakan `step="1"`, sehingga angka seperti `300000` valid.
 
 ---
 
-## Pembatalan Booking Otomatis (CLI)
+## Pembatalan Booking Kedaluwarsa (CLI)
 
-Booking `pending` yang lama tidak dikonfirmasi akan menahan slot tanpa guna. Perintah berikut membatalkannya otomatis, dan hanya menyentuh booking `pending` yang `created_at`-nya melewati batas waktu.
+Booking `pending` yang lama tidak dikonfirmasi akan menahan slot tanpa guna. Perintah berikut membatalkannya, dan hanya menyentuh booking `pending` yang `created_at`-nya melewati batas waktu.
 
 | Kebutuhan | Perintah |
 |---|---|
@@ -466,8 +470,8 @@ FutsalHub/
 │   ├── Models/              Model database
 │   ├── Views/               Template halaman aplikasi
 │   ├── Filters/             Filter autentikasi (auth, guest, admin)
-│   └── Config/Routes.php    Definisi rute
-├── Database/Migrations/     Migrasi tambahan
+│   ├── Config/Routes.php    Definisi rute
+│   └── Database/Migrations/ Migrasi tambahan
 ├── public/assets/           CSS dan JavaScript
 ├── tests/                   PHPUnit test
 ├── writable/                Cache, log, session, dan upload
@@ -488,6 +492,7 @@ FutsalHub/
 | Autentikasi | Filter `auth` dan `guest` berbasis session |
 | Otorisasi | Filter `admin` membatasi fitur admin |
 | Kepemilikan data | User hanya dapat membatalkan booking miliknya sendiri |
+| Bentrok jadwal | Pengecekan mempertimbangkan status aktif dan rentang waktu |
 | Integritas harga | `total_price` dihitung di server |
 | Konsistensi data | Transaksi MySQL untuk perubahan data sensitif bila diperlukan |
 
@@ -502,7 +507,7 @@ FutsalHub/
 ## Pengujian
 
 ```bash
-# Tes unit ringan
+# Tes unit kesehatan
 vendor/bin/phpunit tests/unit/HealthTest.php
 
 # Seluruh suite
@@ -574,7 +579,7 @@ Dirilis di bawah lisensi **MIT**. Lihat berkas [LICENSE](LICENSE) untuk detailny
 
 <br>
 
-**Dibuat untuk para pecinta futsal**
+**Dibuat untuk tugas pemrograman web lanjut praktik**
 
 <sub>Jika proyek ini bermanfaat, jangan lupa beri bintang pada repositori ini.</sub>
 
